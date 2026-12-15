@@ -304,7 +304,7 @@
     var payload = {
       segment: S.id, lang: lang, name: name, phone: phone, age: +el.age.value, email: email,
       topic: topic || '', status: state.status || '', when: state.when || '',
-      news_consent: el.news.checked, privacy_version: 'gdpr-v1-2026-12', utm_source: utm.utm_source, utm_campaign: utm.utm_campaign,
+      news_consent: el.news.checked, privacy_version: 'gdpr-docasna-2026-12-15', utm_source: utm.utm_source, utm_campaign: utm.utm_campaign,
       form: form.dataset.kind, submitted_at: new Date().toISOString()
     };
     S.quiz.forEach(function (q) { if (payload[q.id] == null || payload[q.id] === '') payload[q.id] = state[q.id] || ''; });

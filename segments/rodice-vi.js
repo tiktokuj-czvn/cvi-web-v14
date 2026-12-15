@@ -138,7 +138,7 @@ window.CVI_SEGMENT = {
       fEmail: 'E-mail (không bắt buộc)',
       fEmailHint: 'Nên điền nếu anh chị muốn nhận tin tức qua e-mail.',
       fNews: 'Tôi muốn nhận tin tức và lời mời tham gia sự kiện của Viện qua e-mail hoặc Zalo. Tôi có thể hủy đăng ký bất cứ lúc nào.',
-      fInfo: 'Khi gửi biểu mẫu, anh chị cung cấp thông tin cho Czech Viet Institute, z. s. Chúng tôi chỉ dùng thông tin này để liên hệ về chương trình Khởi đầu sự nghiệp.',
+      fInfo: 'Khi gửi biểu mẫu, anh chị đăng ký quan tâm đến dự án Khởi đầu sự nghiệp và tương lai của tôi và cung cấp thông tin cho Česko-vietnamský vzdělávací institut, z. s. (Czech Viet Institute). Chúng tôi chỉ dùng thông tin này để liên hệ với anh chị. Việc tham gia dự án phụ thuộc vào việc đáp ứng các điều kiện của nhóm đối tượng.',
       fPrivacy: 'Chính sách bảo vệ dữ liệu cá nhân',
       fSubmit: 'Đăng ký miễn phí cho con',
       fNote: 'Đăng ký chưa có nghĩa là con đã được tham gia. Nhóm sẽ kiểm tra điều kiện cùng anh chị.',
