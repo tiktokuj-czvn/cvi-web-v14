@@ -287,7 +287,9 @@ h3 { font-weight: 700; }
 .gallery::-webkit-scrollbar { display: none; }
 .shot { position: relative; scroll-snap-align: start; border-radius: 20px; overflow: hidden; background: var(--band); border: 1.5px solid var(--band); }
 .shot img { width: 100%; height: auto; aspect-ratio: 876 / 596; object-fit: cover; }
-.shot figcaption { position: absolute; left: 10px; bottom: 10px; background: var(--white); font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 999px; }
+.shot figcaption { position: static; background: var(--white); font-size: 14px; padding: 10px 14px 12px; line-height: 1.35; }
+.shot figcaption strong { display: block; font-weight: 700; }
+.shot__desc { display: block; font-size: 12.5px; color: var(--muted); }
 .shot__todo { position: absolute; top: 10px; left: 10px; font-size: 11.5px; font-weight: 700; background: rgba(255, 255, 255, .92); border: 1.5px dashed var(--lav); color: var(--muted); padding: 3px 8px; border-radius: 8px; }
 .js [data-reveal="clip"] { opacity: 1; transform: none; clip-path: inset(18% 0 0 0 round 20px); }
 .js [data-reveal="clip"] img { transform: scale(1.14); transition: transform 1.1s var(--ease-out) var(--d, 0s); }
@@ -411,3 +413,10 @@ h3 { font-weight: 700; }
 .card:not(.is-built) .card__extra { opacity: 0; transform: translateY(8px); }
 .card.is-built .card__extra { transition: opacity .5s ease 1.1s, transform .6s var(--ease-out) 1.1s; }
 @media (prefers-reduced-motion: reduce) { .card .card__extra { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
+/* VI stránka: vietnamský překlad povinného textu pod logem EU (David 13. 12.), oficiální CZ logo zůstává */
+.top__euwrap { display: inline-flex; flex-direction: column; align-items: flex-start; }
+.top__euvi { font-size: 11px; line-height: 1.2; font-weight: 600; color: #232456; margin-top: 2px; }
+
+.lead-form__privacy { font-size: 12.5px; line-height: 1.5; opacity: .85; margin: 8px 0 0; }
+.form-slot--dark .lead-form__privacy { color: #fff; }

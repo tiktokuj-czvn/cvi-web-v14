@@ -71,6 +71,7 @@
     var md = $('meta[name="description"]'); if (md) md.setAttribute('content', t('metaDesc'));
     $$('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
     $$('[data-t-alt]').forEach(function (el) { el.alt = t(el.dataset.tAlt); });
+    $$('[data-privacy]').forEach(function (el) { el.href = el.getAttribute('href').split('#')[0] + '#' + lang; });
     $$('[data-t-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.tAria)); });
 
     var other = $('#otherAudience');
@@ -108,7 +109,7 @@
 
     var imgs = ['skola', 'prace', 'kariera', 'podnikani'];
     $('#gallery').innerHTML = t('gallery').map(function (g, i) {
-      return '<figure class="shot" data-reveal="clip" style="--d:' + (i * 110) + 'ms"><img src="' + BASE + 'img/' + imgs[i] + '.jpg" alt="" width="876" height="596" loading="lazy"><figcaption>' + esc(g) + '</figcaption>' +
+      return '<figure class="shot" data-reveal="clip" style="--d:' + (i * 110) + 'ms"><img src="' + BASE + 'img/' + imgs[i] + '.jpg" alt="" width="876" height="596" loading="lazy"><figcaption>' + (Array.isArray(g) ? '<strong>' + esc(g[0]) + '</strong><span class="shot__desc">' + esc(g[1]) + '</span>' : esc(g)) + '</figcaption>' +
         (S.preview ? '<span class="shot__todo">Náhled: nahradit fotkou z akce</span>' : '') + '</figure>';
     }).join('');
 
@@ -288,7 +289,7 @@
   function onSubmit(e) {
     e.preventDefault();
     var form = e.target, el = form.elements, first = null;
-    ['name', 'phone', 'age', 'consent', 'topic'].forEach(function (n) { clearErr(form, n); });
+    ['name', 'phone', 'age', 'email', 'topic'].forEach(function (n) { clearErr(form, n); });
     function bad(n, msg, field) { setErr(form, n, msg); if (!first) first = field; }
     var name = el.name.value.trim(), phone = el.phone.value.trim();
     var topic = state.done ? state[TOPIC] : el.topic_select.value;
@@ -296,13 +297,14 @@
     if (name.length < 2) bad('name', t('errName'), el.name);
     if ((phone.match(/\d/g) || []).length < 9) bad('phone', t('errPhone'), el.phone);
     if (!el.age.value) bad('age', t('errAge'), el.age);
-    if (!el.consent.checked) bad('consent', t('errConsent'), el.consent);
+    var email = el.email.value.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad('email', t('errEmail'), el.email);
     if (first) { first.focus(); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); track('form_error', { form: form.dataset.kind }); return; }
 
     var payload = {
-      segment: S.id, lang: lang, name: name, phone: phone, age: +el.age.value,
+      segment: S.id, lang: lang, name: name, phone: phone, age: +el.age.value, email: email,
       topic: topic || '', status: state.status || '', when: state.when || '',
-      consent: true, utm_source: utm.utm_source, utm_campaign: utm.utm_campaign,
+      news_consent: el.news.checked, privacy_version: 'gdpr-v1-2026-12', utm_source: utm.utm_source, utm_campaign: utm.utm_campaign,
       form: form.dataset.kind, submitted_at: new Date().toISOString()
     };
     S.quiz.forEach(function (q) { if (payload[q.id] == null || payload[q.id] === '') payload[q.id] = state[q.id] || ''; });
@@ -317,7 +319,7 @@
    * API klíč Raynetu nikdy nedávat do prohlížeče. Žádné cizí služby (Google Forms apod.) bez schválení a GDPR.
    * Příklad:
    *   return fetch('/api/prihlaska', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-   * Pole v payloadu: segment, lang, name, phone, age, topic, status, when, consent, utm_source, utm_campaign, form, submitted_at
+   * Pole v payloadu: segment, lang, name, phone, age, email, topic, status, when, news_consent (souhlas s novinkami, nepovinný), privacy_version, utm_source, utm_campaign, form, submitted_at
    * + odpovědi kvízu podle id otázek segmentu (např. u rodice-vi agegroup).
    */
   function odeslat(payload) {
